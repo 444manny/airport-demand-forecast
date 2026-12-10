@@ -1,3 +1,5 @@
+![CI](https://github.com/444manny/airport-demand-forecast/actions/workflows/ci.yml/badge.svg)
+
 # Airport Demand Forecast
 
 Forecasts terminal passenger demand in 15-minute windows from public flight
