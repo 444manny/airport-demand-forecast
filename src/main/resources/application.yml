@@ -20,3 +20,4 @@ airport:
     client-secret: ${OPENSKY_CLIENT_SECRET:}
     airport-icao: EIDW
     ingest-on-startup: false
+    backfill-days: 0

@@ -60,6 +60,22 @@ public class FlightIngestionService {
         return inserted;
     }
 
+    /** True when both arrivals and departures are already stored for the window. */
+    public boolean isIngested(Instant begin, Instant end) {
+        long directions = jdbc.sql("""
+                SELECT count(DISTINCT direction)
+                FROM flight_movement
+                WHERE airport_icao = :airport
+                  AND movement_time >= :begin AND movement_time < :end
+                """)
+                .param("airport", props.airportIcao())
+                .param("begin", begin.atOffset(ZoneOffset.UTC))
+                .param("end", end.atOffset(ZoneOffset.UTC))
+                .query(Long.class)
+                .single();
+        return directions == 2;
+    }
+
     private static OffsetDateTime toUtc(long epochSeconds) {
         return OffsetDateTime.ofInstant(Instant.ofEpochSecond(epochSeconds), ZoneOffset.UTC);
     }

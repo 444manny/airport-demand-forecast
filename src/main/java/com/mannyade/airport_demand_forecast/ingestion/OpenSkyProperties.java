@@ -9,5 +9,6 @@ public record OpenSkyProperties(
         String clientId,
         String clientSecret,
         String airportIcao,
-        boolean ingestOnStartup) {
+        boolean ingestOnStartup,
+        int backfillDays) {
 }
