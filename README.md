@@ -2,20 +2,30 @@
 
 # Airport Demand Forecast
 
-Forecasts terminal passenger demand in 15-minute windows from public flight
-schedule and delay data, then converts that demand into a staffing
-recommendation.P
+Forecasts flight demand at Dublin Airport in 15-minute windows from observed
+flight movements, then converts that demand into a staffing recommendation.
 
 ## Status
 
-Phase 0: project setup (in progress)
+Ingestion, flights and demand endpoints are working. Forecast and staffing are next.
 
-## Planned API (v1)
+## API (v1)
 
-- GET /api/v1/flights?terminal=&date=
-- GET /api/v1/forecast?terminal=&from=&to=
-- GET /api/v1/staffing?terminal=&from=&to=&serviceTimeSec=
 - GET /api/v1/health
+- GET /api/v1/flights?date=&direction=
+- GET /api/v1/demand?from=&to=
+
+## Running
+
+Copy `.env.example` to `.env`, fill in the values and add `OPENSKY_CLIENT_ID`
+and `OPENSKY_CLIENT_SECRET`.
+
+    docker compose up -d
+    ./mvnw spring-boot:run
+
+To load past days, set `AIRPORT_OPENSKY_BACKFILL_DAYS`:
+
+    AIRPORT_OPENSKY_BACKFILL_DAYS=60 ./mvnw spring-boot:run
 
 ## Stack
 
@@ -23,4 +33,6 @@ Java 21, Spring Boot, PostgreSQL, Docker Compose, Flyway
 
 ## Data
 
-Public data only. No data from any employer's systems is used.
+Flight data from the [OpenSky Network](https://opensky-network.org), used for
+research and non-commercial purposes. It covers observed movements only, with no
+schedules, terminals or passenger counts. No data from any employer's systems is used.
