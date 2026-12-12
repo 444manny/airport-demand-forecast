@@ -7,13 +7,14 @@ flight movements, then converts that demand into a staffing recommendation.
 
 ## Status
 
-Ingestion, flights and demand endpoints are working. Forecast and staffing are next.
+Ingestion, flights, demand and baseline forecast endpoints are working. Staffing is next.
 
 ## API (v1)
 
 - GET /api/v1/health
 - GET /api/v1/flights?date=&direction=
 - GET /api/v1/demand?from=&to=
+- GET /api/v1/forecast?from=&to=
 
 ## Running
 
